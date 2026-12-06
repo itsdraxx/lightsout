@@ -54,28 +54,29 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute Sound' : 'Enable Sound'}
-                  ? 'border-[#E10600]/25 bg-red-50 text-[#E10600] hover:bg-red-100'
-                  : 'border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200'
-                }`}
+          className={`flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition active:scale-95 border cursor-pointer ${soundEnabled
+              ? 'border-[#E10600]/25 bg-red-50 text-[#E10600] hover:bg-red-100'
+              : 'border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200'
+            }`}
           >
-            {soundEnabled ? (
-              <Volume2 className="h-4 w-4 sm:h-5 sm:w-5" />
-            ) : (
-              <VolumeX className="h-4 w-4 sm:h-5 sm:w-5" />
-            )}
-            <span className="hidden sm:inline">{soundEnabled ? 'SOUND ON' : 'MUTED'}</span>
-          </button>
+          {soundEnabled ? (
+            <Volume2 className="h-4 w-4 sm:h-5 sm:w-5" />
+          ) : (
+            <VolumeX className="h-4 w-4 sm:h-5 sm:w-5" />
+          )}
+          <span className="hidden sm:inline">{soundEnabled ? 'SOUND ON' : 'MUTED'}</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={onOpenHostTools}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-[#15151E] shadow-xs transition hover:bg-slate-50 active:scale-95 cursor-pointer"
-          >
-            <Settings className="h-4 w-4 sm:h-5 sm:w-5 text-slate-600" />
-            <span className="hidden md:inline">HOST TOOLS</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenHostTools}
+          className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-[#15151E] shadow-xs transition hover:bg-slate-50 active:scale-95 cursor-pointer"
+        >
+          <Settings className="h-4 w-4 sm:h-5 sm:w-5 text-slate-600" />
+          <span className="hidden md:inline">HOST TOOLS</span>
+        </button>
       </div>
-    </header>
+    </div>
+    </header >
   );
 };
