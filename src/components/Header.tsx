@@ -1,8 +1,8 @@
 import React from 'react';
-import { Volume2, VolumeX, Settings, Database, Upload } from 'lucide-react';
+import { Volume2, VolumeX, Settings, Database } from 'lucide-react';
+import cmzLogo from '../public/cmz.svg';
 
 interface HeaderProps {
-  customLogo: string | null;
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenHostTools: () => void;
@@ -10,7 +10,6 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  customLogo,
   soundEnabled,
   onToggleSound,
   onOpenHostTools,
@@ -19,29 +18,15 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-30 border-b-2 border-[#E10600] bg-white/95 backdrop-blur-md shadow-sm">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        {/* Left: Reserved Logo Slot + Brand Title */}
+        {/* Left: CMZ Logo + Brand Title */}
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <button
-            type="button"
-            onClick={onOpenHostTools}
-            title="Upload Communize Logo"
-            className="group relative flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-[#E10600]/45 bg-[#F7F8FA] transition hover:border-[#E10600] hover:bg-red-50/40"
-          >
-            {customLogo ? (
-              <img
-                src={customLogo}
-                alt="Communize Logo"
-                className="h-full w-full object-contain p-1"
-              />
-            ) : (
-              <div className="flex flex-col items-center justify-center text-center leading-none">
-                <span className="font-display text-[10px] font-bold tracking-wider text-[#E10600]">
-                  LOGO
-                </span>
-                <Upload className="mt-0.5 h-3 w-3 text-slate-400 group-hover:text-[#E10600]" />
-              </div>
-            )}
-          </button>
+          <div className="flex h-11 sm:h-13 shrink-0 items-center justify-center rounded-xl bg-white px-2.5 py-1.5 border border-slate-200 shadow-xs">
+            <img
+              src={cmzLogo}
+              alt="Communize Logo"
+              className="h-full w-auto max-w-[110px] sm:max-w-[135px] object-contain"
+            />
+          </div>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -69,11 +54,9 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute Sound' : 'Enable Sound'}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition active:scale-95 border ${
-              soundEnabled
-                ? 'border-[#E10600]/25 bg-red-50 text-[#E10600] hover:bg-red-100'
-                : 'border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200'
-            }`}
+                  ? 'border-[#E10600]/25 bg-red-50 text-[#E10600] hover:bg-red-100'
+                  : 'border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200'
+                }`}
           >
             {soundEnabled ? (
               <Volume2 className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -86,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenHostTools}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-[#15151E] shadow-xs transition hover:bg-slate-50 active:scale-95"
+            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-[#15151E] shadow-xs transition hover:bg-slate-50 active:scale-95 cursor-pointer"
           >
             <Settings className="h-4 w-4 sm:h-5 sm:w-5 text-slate-600" />
             <span className="hidden md:inline">HOST TOOLS</span>

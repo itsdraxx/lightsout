@@ -6,11 +6,9 @@ import { HostToolsModal } from './components/HostToolsModal';
 import type { DriverResult } from './types';
 import {
   exportResultsCSV,
-  loadCustomLogo,
   loadResultsSync,
   loadSoundPreference,
   recoverResultsFromIDB,
-  saveCustomLogo,
   saveResultsSync,
   saveSoundPreference,
   sortLeaderboard,
@@ -32,7 +30,6 @@ function downloadFile(filename: string, content: string, mimeType: string) {
 export function App() {
   const [results, setResults] = useState<DriverResult[]>(() => loadResultsSync());
   const [latestResultId, setLatestResultId] = useState<string | null>(null);
-  const [customLogo, setCustomLogo] = useState<string | null>(() => loadCustomLogo());
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     const pref = loadSoundPreference();
     soundEngine.setEnabled(pref);
@@ -111,11 +108,6 @@ export function App() {
     }
   };
 
-  const handleUploadLogo = (dataUrl: string | null) => {
-    setCustomLogo(dataUrl);
-    saveCustomLogo(dataUrl);
-  };
-
   const handleExportCSV = () => {
     const csv = exportResultsCSV(results);
     const stamp = new Date().toISOString().slice(0, 10);
@@ -134,7 +126,6 @@ export function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header
-        customLogo={customLogo}
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
         onOpenHostTools={() => setHostToolsOpen(true)}
@@ -169,8 +160,6 @@ export function App() {
       <HostToolsModal
         isOpen={hostToolsOpen}
         onClose={() => setHostToolsOpen(false)}
-        customLogo={customLogo}
-        onUploadLogo={handleUploadLogo}
         results={results}
         onExportCSV={handleExportCSV}
         onExportJSON={handleExportJSON}

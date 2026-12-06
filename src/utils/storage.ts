@@ -2,7 +2,6 @@ import type { DriverResult } from '../types';
 
 const PRIMARY_KEY = 'communize_f1_results_v1';
 const BACKUP_KEY = 'communize_f1_results_backup_v1';
-const LOGO_KEY = 'communize_f1_custom_logo_v1';
 const SOUND_KEY = 'communize_f1_sound_enabled_v1';
 
 const DB_NAME = 'communize_f1_cache_db';
@@ -133,26 +132,6 @@ export function sortLeaderboard(results: DriverResult[]): DriverResult[] {
     }
     return a.timestamp - b.timestamp;
   });
-}
-
-export function loadCustomLogo(): string | null {
-  try {
-    return localStorage.getItem(LOGO_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function saveCustomLogo(dataUrl: string | null): void {
-  try {
-    if (dataUrl) {
-      localStorage.setItem(LOGO_KEY, dataUrl);
-    } else {
-      localStorage.removeItem(LOGO_KEY);
-    }
-  } catch {
-    // ignore storage quota errors
-  }
 }
 
 export function loadSoundPreference(): boolean {
